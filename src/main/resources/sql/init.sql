@@ -1,0 +1,50 @@
+-- MyWorkout v0.1 数据库初始化脚本
+-- 请先创建数据库: CREATE DATABASE my_workout DEFAULT CHARACTER SET utf8mb4;
+
+USE my_workout;
+
+-- 2.1 用户信息表
+CREATE TABLE IF NOT EXISTS `user` (
+  `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+  `nickname` VARCHAR(50) NOT NULL COMMENT '昵称',
+  `gender` TINYINT DEFAULT 0 COMMENT '性别: 0-未知, 1-男, 2-女',
+  `birthday` DATE DEFAULT '1970-01-01' COMMENT '出生日期',
+  `height` DECIMAL(5,2) COMMENT '身高(cm)',
+  `weight` DECIMAL(5,2) COMMENT '体重(kg)',
+  `created_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updated_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户信息表';
+
+-- 2.2 身体指标日志表
+CREATE TABLE IF NOT EXISTS `user_metrics_log` (
+  `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+  `user_id` BIGINT NOT NULL COMMENT '用户ID',
+  `log_date` DATE NOT NULL COMMENT '记录日期',
+  `weight` DECIMAL(5,2) NOT NULL COMMENT '体重(kg)',
+  `bmi` DECIMAL(4,2) DEFAULT 0.00 COMMENT '根据身高体重计算出的 BMI',
+  `body_fat_rate` DECIMAL(4,2) DEFAULT 0.00 COMMENT '体脂率(%)',
+  `waistline` DECIMAL(5,2) DEFAULT 0.00 COMMENT '腰围(cm)',
+  `created_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updated_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='身体指标日志表';
+
+-- 2.3 运动记录主表
+CREATE TABLE IF NOT EXISTS `workout_session` (
+  `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+  `user_id` BIGINT NOT NULL COMMENT '用户ID',
+  `workout_date` DATE NOT NULL COMMENT '运动日期',
+  `workout_type` TINYINT NOT NULL COMMENT '运动类型: 1-有氧, 2-力量',
+  `notes` VARCHAR(255) DEFAULT '' COMMENT '备注/心得',
+  `created_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updated_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='运动记录主表';
+
+-- 2.4 运动详情拓展表
+CREATE TABLE IF NOT EXISTS `workout_details` (
+  `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+  `session_id` BIGINT NOT NULL COMMENT '关联 workout_session.id',
+  `sub_type` VARCHAR(50) NOT NULL COMMENT '具体运动/动作名称',
+  `detail_data` JSON COMMENT '按运动类型存储的专属字段(JSON格式)',
+  `created_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updated_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='运动详情扩展表';
