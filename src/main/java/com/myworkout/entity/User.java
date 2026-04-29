@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
+import jakarta.validation.constraints.NotBlank;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -22,6 +23,7 @@ public class User {
     private Long id;
 
     /** 昵称 */
+    @NotBlank(message = "昵称不能为空")
     private String nickname;
 
     /** 性别: 0-未知, 1-男, 2-女 */

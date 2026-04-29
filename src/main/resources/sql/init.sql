@@ -9,8 +9,8 @@ CREATE TABLE IF NOT EXISTS `user` (
   `nickname` VARCHAR(50) NOT NULL COMMENT '昵称',
   `gender` TINYINT DEFAULT 0 COMMENT '性别: 0-未知, 1-男, 2-女',
   `birthday` DATE DEFAULT '1970-01-01' COMMENT '出生日期',
-  `height` DECIMAL(5,2) COMMENT '身高(cm)',
-  `weight` DECIMAL(5,2) COMMENT '体重(kg)',
+  `height` DECIMAL(5,2) DEFAULT 0.00 COMMENT '身高(cm)',
+  `weight` DECIMAL(5,2) DEFAULT 0.00 COMMENT '体重(kg)',
   `created_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `updated_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户信息表';
@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS `user_metrics_log` (
   `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
   `user_id` BIGINT NOT NULL COMMENT '用户ID',
   `log_date` DATE NOT NULL COMMENT '记录日期',
-  `weight` DECIMAL(5,2) NOT NULL COMMENT '体重(kg)',
+  `weight` DECIMAL(5,2) DEFAULT 0.00 COMMENT '体重(kg)',
   `bmi` DECIMAL(4,2) DEFAULT 0.00 COMMENT '根据身高体重计算出的 BMI',
   `body_fat_rate` DECIMAL(4,2) DEFAULT 0.00 COMMENT '体脂率(%)',
   `waistline` DECIMAL(5,2) DEFAULT 0.00 COMMENT '腰围(cm)',
