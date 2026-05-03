@@ -3,12 +3,15 @@ package com.myworkout.controller;
 import com.myworkout.common.Result;
 import com.myworkout.entity.User;
 import com.myworkout.service.UserService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 /**
  * 用户信息 Controller
  */
+@Slf4j
 @RestController
 @RequestMapping("/api/user")
 public class UserController {
@@ -30,9 +33,16 @@ public class UserController {
      * 3.1.2 创建/更新用户信息
      * POST /api/user
      */
-    @PostMapping
-    public Result<Long> saveOrUpdateUser(@RequestBody User user) {
-        Long userId = userService.saveOrUpdateUser(user);
-        return Result.success(userId);
+    @PostMapping("/saveOrUpdate")
+    public Result<Long> saveOrUpdateUser(@Validated @RequestBody User user) {
+        int affectedRows = userService.saveOrUpdateUser(user);
+        if (affectedRows > 0) {
+            // 操作成功，返回 user 对象的 ID（MyBatis 已自动回填）
+            return Result.success(user.getId());
+        } else {
+            // MySQL 可能会在数据完全没有变化的情况下返回 0
+            // 这里统一抛出失败或业务逻辑按需处理
+            return Result.fail("保存或更新用户信息失败");
+        }
     }
 }

@@ -17,13 +17,12 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User getUserById(Long id) {
-        // TODO: 补充业务逻辑
-        return null;
+        return userMapper.selectById(id);
     }
 
     @Override
-    public Long saveOrUpdateUser(User user) {
-        // TODO: 补充业务逻辑（判断 id 是否存在，执行插入或更新）
-        return null;
+    public int saveOrUpdateUser(User user) {
+        // 直接调用 mapper 层的自定义 sql 完成插入或更新，并返回影响的行数
+        return userMapper.saveOrUpdate(user);
     }
 }

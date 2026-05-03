@@ -3,4 +3,19 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.myworkout.mapper.UserMapper">
 
+    <!-- 使用 MySQL 的 ON DUPLICATE KEY UPDATE 语法实现插入或更新 -->
+    <insert id="saveOrUpdate" useGeneratedKeys="true" keyProperty="user.id">
+        INSERT INTO `user` (
+            id, nickname, gender, birthday, height, weight
+        ) VALUES (
+            #{user.id}, #{user.nickname}, #{user.gender}, #{user.birthday}, #{user.height}, #{user.weight}
+        )
+        ON DUPLICATE KEY UPDATE
+            nickname = VALUES(nickname),
+            gender = VALUES(gender),
+            birthday = VALUES(birthday),
+            height = VALUES(height),
+            weight = VALUES(weight)
+    </insert>
+
 </mapper>

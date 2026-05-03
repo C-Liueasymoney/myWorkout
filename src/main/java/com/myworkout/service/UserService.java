@@ -20,7 +20,7 @@ public interface UserService {
      * 若 user.id 为空则新建，否则更新
      *
      * @param user 用户信息
-     * @return 用户ID
+     * @return 数据库受影响的行数 (通常插入返回 1，更新返回 1 或 2)
      */
-    Long saveOrUpdateUser(User user);
+    int saveOrUpdateUser(User user);
 }
